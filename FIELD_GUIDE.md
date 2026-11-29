@@ -10,7 +10,7 @@ An interview coach has a nasty little problem. It needs stories. A résumé cont
 
 Most interview software solves this by asking a model to make the candidate sound impressive. Interview Coach begins with a less glamorous question. Can this claim be traced to a line the candidate actually supplied?
 
-That is the whole animal. Paste a résumé and a job posting. Extract claims. Show the source line. Let the person accept, edit, or reject it. Then build mock questions, debriefs, practice cards, and writing from the confirmed set. The public README calls this a project built around facts the user confirms, which is an unusually clear promise for a tool operating near the swamp where confidence often dresses as evidence. See the [project overview](https://github.com/stevenammer/interview-coach/blob/f884038a871140e38f852c5d25748085e119c96f/README.md).
+That is the whole animal. Paste a résumé and a job posting. Extract claims. Show the source line. Let the person accept, edit, or reject it. The app can use confirmed candidate facts alongside the posting and marked guidance while it builds practice material. Specific rewrite flows enforce separate evidence checks. The public README calls this a project built around facts the user confirms, which is an unusually clear promise for a tool operating near the swamp where confidence often dresses as evidence. See the [project overview](https://github.com/stevenammer/interview-coach/blob/f884038a871140e38f852c5d25748085e119c96f/README.md).
 
 The product is for a real job search, and it says so. Its public example is Steven Ammer preparing for a Sales Training Academy team lead role. It marks answers as drafts and leaves gaps visible until a real example exists. That restraint is part of the product. An empty bracket is less charming than a manufactured triumph, but it has the advantage of not detonating halfway through a panel interview.
 
@@ -40,7 +40,7 @@ The project offers optional voice through Retell. The README says the latest rel
 
 The same honesty applies to privacy. Signed-in data includes résumé text, postings, answers, and password hashes. Guest work is held in browser session storage, with bounded request data sent for processing. AI steps go to the configured Google provider. Voice calls go to Retell. The hosted app also loads Google fonts. None of this is sinister by itself. It's simply the plumbing, and plumbing deserves more scrutiny than most launch copy gets.
 
-**Tested status.** The README reports that `npm ci && npm test` runs an offline suite against real migration SQL with a fake model. Public test files include adversarial-model, fact-conflicts, spend-guards, voice, and writing coverage. This edition reports the repository's documented test arrangement.
+**Tested status.** The README reports that `npm ci && npm test` runs an offline suite against real migration SQL with a fake model. Public test files include adversarial-model, fact-conflicts, spend-guards, voice, and writing coverage. The Nov 29 rerun of the offline suite passed all 220 tests at this revision. Those results use test fixtures and a fake model.
 
 ## 4. The feature list with a few sharp edges
 
@@ -62,10 +62,16 @@ That pattern works outside interviews. Sales call coaching, performance review d
 
 The project gives a person a place to catch the embellishment before the embellishment walks into a room wearing their name tag.
 
+## Why the fixture sits next to the fact gate
+
+The source boundary lets the team separate three jobs. The person controls which candidate facts they confirm. In the debrief rewrite, deterministic comparisons check whether each proposed claim fits a single eligible fact. The model can practice the conversation and suggest phrasing inside those limits. A fake model in the offline test suite makes it possible to exercise the same guard repeatedly with deliberately bad answers. The real database migration SQL is still part of that run.
+
+The spend guard applies a similar design to calling a provider. It reserves the money first. If the outcome is unclear, it keeps the reservation. A retry that looks harmless to the caller can still cost money, which is one of the many ways a computer can send you two bills and a single apology. The safety property here is deliberately narrow. Count uncertain work before allowing more of it. [Offline test boundary](https://github.com/stevenammer/interview-coach/blob/f884038a871140e38f852c5d25748085e119c96f/README.md#tests) · [Spend guard rules](https://github.com/stevenammer/interview-coach/blob/f884038a871140e38f852c5d25748085e119c96f/docs/SPEND_GUARDS.md)
+
 ## Receipts
 
 - Direct source: [README at `f884038`](https://github.com/stevenammer/interview-coach/blob/f884038a871140e38f852c5d25748085e119c96f/README.md), including features, limits, privacy, deployment, and documented checks.
 - Direct source: [`gateRewrite` at `f884038`](https://github.com/stevenammer/interview-coach/blob/f884038a871140e38f852c5d25748085e119c96f/src/truth.js), the claim validation gate described above.
 - Direct source: [spend-guard defaults at `f884038`](https://github.com/stevenammer/interview-coach/blob/f884038a871140e38f852c5d25748085e119c96f/docs/SPEND_GUARDS.md).
 - Direct source: [the pinned mobile-navigation commit](https://github.com/stevenammer/interview-coach/commit/f884038a871140e38f852c5d25748085e119c96f).
-- Reported and not independently tested for this book: the README's live deployment behavior, live text check, offline voice check, and `npm test` result.
+- Reported checks for the hosted deployment include live text and offline voice. The fresh Nov 29 check for this book was the offline test suite.
