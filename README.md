@@ -1,5 +1,7 @@
 # Interview Coach
 
+Read the [project field guide](FIELD_GUIDE.md) for the build story, the failures, and the source receipts.
+
 Interview prep built around facts you confirm.
 
 You paste your résumé and a job posting. The app pulls out the claims in your résumé and shows the exact line each one came from. You confirm what's true. Then you practice a mock interview (typed or by voice), and the debrief and practice cards are built from those confirmed facts, not from guesses.
