@@ -71,6 +71,26 @@ try {
     await page.waitForSelector('#start:not([hidden])');
     assert.equal(await page.locator('#rail-toggle').getAttribute('aria-expanded'), 'false');
   }
+  // The guest sample must reopen the same read-only panel after a reload.
+  const guestOps = [];
+  await page.route(`${base}/api?*`, async (route) => {
+    const op = new URL(route.request().url()).searchParams.get('op');
+    const headers = { 'content-type': 'application/json' };
+    guestOps.push(op);
+    const result = ['ledger', 'fact_conflicts', 'workspaces'].includes(op) ? { result: [] } : {};
+    await route.fulfill({ status: 200, headers, body: JSON.stringify(result) });
+  });
+  await page.evaluate(() => {
+    sessionStorage.setItem('interview-coach-guest', JSON.stringify({ workspaces: [{ id: 'sample-fixture', public_summary: {} }] }));
+    sessionStorage.setItem('interview-coach-workspace', 'sample-fixture');
+    history.replaceState(null, '', '#/facts');
+  });
+  const conflictsRead = page.waitForResponse((response) => new URL(response.url()).searchParams.get('op') === 'fact_conflicts', { timeout: 5000 });
+  await page.reload();
+  await conflictsRead;
+  await page.waitForSelector('#ledger:not([hidden])', { timeout: 5000 });
+  assert.equal(new URL(page.url()).hash, '#/facts');
+  assert.deepEqual(guestOps.filter((op) => op !== 'session'), ['ledger', 'fact_conflicts']);
   assert.deepEqual(errors, [], `console errors:\n${errors.join('\n')}`);
   console.log('PASS rail renders, public navigation works, private routes start at the guide, mobile menu scrolls to its last option, no console errors');
 } finally {

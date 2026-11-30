@@ -2449,7 +2449,8 @@ if (savedGuest) {
   identity();
   restoreGuestDrafts();
   if (restoreCachedInterview()) { /* Keep the session in its current room after refresh. */ }
-  else if (workspaceId && state.workspaces?.some((item) => item.id === workspaceId && item.public_summary)) openWorkspaceHub().catch(() => show('paste'));
+  else if (workspaceId && location.hash !== '#/facts' &&
+    state.workspaces?.some((item) => item.id === workspaceId && item.public_summary)) openWorkspaceHub().catch(() => show('paste'));
   else if (workspaceId) api('ledger', { workspaceId }).then(renderLedger).catch(() => show('paste'));
   else show('paste');
   // A returning guest still needs to know whether voice is on.
