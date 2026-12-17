@@ -1,6 +1,6 @@
 # Interview Coach
 
-Read the [project field guide](FIELD_GUIDE.md) for the build story, the failures, and the source receipts.
+New here? The [field guide](FIELD_GUIDE.md) tells the story in plain English: what I built, what broke, and where to check me.
 
 Interview prep built around facts you confirm.
 
@@ -10,7 +10,7 @@ You paste your résumé and a job posting. The app pulls out the claims in your 
 
 **Try the live version:** [ammer-interview-coach-app.netlify.app](https://ammer-interview-coach-app.netlify.app). It's free, and you can practice as a guest without an account. It runs under daily spend limits, so if a day's budget runs out it pauses until tomorrow instead of running up a bill. Every limit is listed in [docs/SPEND_GUARDS.md](docs/SPEND_GUARDS.md).
 
-> **The example workspace is real.** It's Steven Ammer practicing in public for a Sales Training Academy team lead role at his current employer. It's built from public information and his own words. No employer materials are used. This project isn't affiliated with or endorsed by any employer.
+> **The example workspace is real.** It's me, Steven Ammer, practicing in public for a Sales Training Academy team lead role at my current employer. It's built from public information and my own words. No employer materials are used. This project isn't affiliated with or endorsed by any employer.
 
 I built it for a real job search. It's a working side project, not a polished product.
 
@@ -164,3 +164,7 @@ MIT for original code. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD
 `npm ci && npm test` runs the offline suite. `node scripts/check-public.mjs` checks covered credential formats, private local-settings paths and published commit metadata without printing matched values. It is a publication guard, not proof that every possible secret format is absent. GitHub Actions runs these checks and verifies generated browser bundles.
 
 Browser scripts need an existing Playwright installation: set `PLAYWRIGHT_DIR` and optionally `CHROME_PATH`. Start with `scripts/e2e/rail-smoke.mjs` and `scripts/e2e/adversarial-browser.mjs`; both use an isolated local server and no paid providers. The other end-to-end scripts use a local Postgres-compatible database and mocked AI. No deployment or real voice call is implied by passing them.
+
+## More of my work
+
+This is one of ten public projects. The [field guide to my profile](https://github.com/stevenammer/stevenammer/blob/main/FIELD_GUIDE.md) shows how they fit together.
